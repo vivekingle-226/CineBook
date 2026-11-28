@@ -487,9 +487,10 @@ document.addEventListener("click", e => {
   }
 });
 
-/** Navigates to seat selection (Phase 3 — placeholder for now) */
+/** Navigates to seat selection for the current movie */
 function goToSeatSelection() {
-  alert("🪑 Seat Selection coming in Phase 3!\n\nYou picked a show — next step is seat picker.");
+  const movieId = getParam("id");
+  window.location.href = `seat.html?id=${encodeURIComponent(movieId || "")}`;
 }
 
 

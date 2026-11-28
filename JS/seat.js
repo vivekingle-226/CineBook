@@ -12,6 +12,13 @@ const MOVIES_DB = [
   { id: 3, title: "Pushpa 2", poster: "https://image.tmdb.org/t/p/w500/bJFSajkFVWGMAbNtDCMhUKkjfr5.jpg", cert: "A", lang: "Telugu, Hindi", dur: "3h 20m" },
   { id: 4, title: "The Batman", poster: "https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg", cert: "A", lang: "English", dur: "2h 56m" },
   { id: 5, title: "Animal", poster: "https://image.tmdb.org/t/p/w500/oaGvjB0DvdhXhOAuADfHb261ZHa.jpg", cert: "A", lang: "Hindi", dur: "3h 21m" },
+  { id: 6, title: "Jawan", poster: "https://image.tmdb.org/t/p/w500/cIFVAdCdoiK40oc8gRfpjnrZ8Nk.jpg", cert: "UA", lang: "Hindi", dur: "2h 49m" },
+  { id: 7, title: "Leo", poster: "https://image.tmdb.org/t/p/w500/5tWhWdCz5G2f4mBPnhvRKqJUMnT.jpg", cert: "UA", lang: "Tamil", dur: "2h 44m" },
+  { id: 8, title: "Article 370", poster: "https://image.tmdb.org/t/p/w500/vBZ0qvaRxqEfh3GuJhnEZerv2j7.jpg", cert: "UA", lang: "Hindi", dur: "2h 20m" },
+  { id: 9, title: "Mufasa", poster: "https://image.tmdb.org/t/p/w500/1E5baAaEse26fej7uHcjOgEE2t2.jpg", cert: "U", lang: "English", dur: "1h 58m" },
+  { id: 10, title: "Fighter", poster: "https://image.tmdb.org/t/p/w500/bJFSajkFVWGMAbNtDCMhUKkjfr5.jpg", cert: "UA", lang: "Hindi", dur: "2h 46m" },
+  { id: 11, title: "Ramayana: Part 1", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAPErsbVhkL_HQqsCxViuhG7mAocyqBb5GlwIZdj1Rbg&s=10", cert: "UA", lang: "Hindi", dur: "2h 20m" },
+  { id: 12, title: "Drishyam: The Conclusion", poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrqdIR4VKTB-_acjujHN-AIaRGaM9NQjgLg2Ilurh7JJZytPw1dueupKk&s=10", cert: "UA", lang: "Telugu", dur: "3h 20m" },
 ];
 
 /* Cinema & Showtime Mock Data */
