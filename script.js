@@ -50,7 +50,7 @@ const CITIES = [
 /** @type {Movie[]} Now Showing movies */
 const NOW_SHOWING = [
   {
-    id: 1,
+    id: 2,
     title: "Kalki 2898 AD",
     genre: "action",
     rating: "8.5",
@@ -61,25 +61,25 @@ const NOW_SHOWING = [
     language: "Telugu",
   },
   {
-    id: 2,
-    title: "Ramayana: The Epic",
-    genre: "horror",
+    id: 1,
+    title: "Ramayana: Part 1",
+    genre: "mythology",
     rating: "8.9",
     duration: "2h 20m",
-    poster: "https://image.tmdb.org/t/p/w500/vBZ0qvaRxqEfh3GuJhnEZerv2j7.jpg",
-    banner: "https://image.tmdb.org/t/p/original/jBvwG4EYB4bKBfUNEo0V1EWVJQ5.jpg",
-    desc: "The horror comedy legend returns. The town of Chanderi faces a new supernatural threat, and only the same unlikely gang can save it.",
+    poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAPErsbVhkL_HQqsCxViuhG7mAocyqBb5GlwIZdj1Rbg&s=10",
+    banner: "https://media.assettype.com/freepressjournal/2026-09-28/mfa0u8vb/Ramayana-Part-1-Release-Date.jpg",
+    desc: "An ancient epic follows a young prince and princess whose marriage and subsequent exile mark the beginning of a legendary journey. Their story of love, duty and destiny sets the stage for greater challenges ahead.",
     language: "Hindi",
   },
   {
     id: 3,
-    title: "Pushpa 2",
-    genre: "action",
+    title: "dhrushyam the conclusion",
+    genre: "crime",
     rating: "8.0",
     duration: "3h 20m",
-    poster: "https://image.tmdb.org/t/p/w500/bJFSajkFVWGMAbNtDCMhUKkjfr5.jpg",
-    banner: "https://image.tmdb.org/t/p/original/6KErczPBROKmZ1mHJGVxFfGMg0A.jpg",
-    desc: "Pushpa Raj's smuggling empire grows, but so do the enemies who want to bring him down. The rule is back and bolder than ever.",
+    poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrqdIR4VKTB-_acjujHN-AIaRGaM9NQjgLg2Ilurh7JJZytPw1dueupKk&s=10",
+    banner: "https://www.bollywoodhungama.com/wp-content/uploads/2025/02/Drishyam-banner.jpeg",
+    desc: "Drishyam: The Conclusion is a 2026 Hindi-language crime thriller directed by Abhishek Pathak and starring Ajay Devgn as Vijay Salgaonka.",
     language: "Telugu",
   },
   {
@@ -251,6 +251,7 @@ const DOM = {
   // Movie Grids
   nowShowingGrid:  document.getElementById("nowShowingGrid"),
   comingSoonGrid:  document.getElementById("comingSoonGrid"),
+  nowShowingSeeAll: document.getElementById("nowShowingSeeAll"),
 };
 
 
@@ -586,6 +587,44 @@ function renderNowShowing(movies) {
   DOM.nowShowingGrid.innerHTML = movies.map(createNowShowingCard).join("");
 }
 
+let nowShowingExpanded = false;
+let activeNowShowingGenre = "all";
+
+/** Updates the limited Now Showing grid and See All link */
+function updateNowShowingGrid() {
+  const movies = activeNowShowingGenre === "all"
+    ? NOW_SHOWING
+    : NOW_SHOWING.filter((movie) => movie.genre === activeNowShowingGenre);
+
+  const visibleMovies = nowShowingExpanded ? movies : movies.slice(0, 5);
+  renderNowShowing(visibleMovies);
+
+  if (movies.length <= 5) {
+    DOM.nowShowingSeeAll.style.display = "none";
+  } else {
+    DOM.nowShowingSeeAll.style.display = "";
+    DOM.nowShowingSeeAll.textContent = nowShowingExpanded ? "Show Less ↑" : "See All →";
+  }
+
+  if (visibleMovies.length === 0) {
+    DOM.nowShowingGrid.innerHTML = `
+      <div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-muted)">
+        <div style="font-size:2.5rem;margin-bottom:12px">🎬</div>
+        <p style="font-size:0.95rem">No movies in this genre right now.</p>
+      </div>
+    `;
+  }
+}
+
+/** Initialises the Now Showing See All/Show Less link */
+function initNowShowingSeeAll() {
+  DOM.nowShowingSeeAll.addEventListener("click", (event) => {
+    event.preventDefault();
+    nowShowingExpanded = !nowShowingExpanded;
+    updateNowShowingGrid();
+  });
+}
+
 /** Renders the Coming Soon grid */
 function renderComingSoon() {
   DOM.comingSoonGrid.innerHTML = COMING_SOON.map(createComingSoonCard).join("");
@@ -593,7 +632,7 @@ function renderComingSoon() {
 
 /** Initialises all movie grids */
 function initMovieGrids() {
-  renderNowShowing(NOW_SHOWING);
+  updateNowShowingGrid();
   renderComingSoon();
 }
 
@@ -613,24 +652,14 @@ function initGenreTabs() {
       tab.classList.add("active");
 
       const genre = tab.dataset.genre;
+      activeNowShowingGenre = genre;
+      nowShowingExpanded = false;
 
       if (genre === "all") {
-        // Show all movies
-        renderNowShowing(NOW_SHOWING);
+        // Show the first five movies
+        updateNowShowingGrid();
       } else {
-        // Filter movies by genre
-        const filtered = NOW_SHOWING.filter((m) => m.genre === genre);
-        renderNowShowing(filtered);
-
-        // If no results, show a message
-        if (filtered.length === 0) {
-          DOM.nowShowingGrid.innerHTML = `
-            <div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-muted)">
-              <div style="font-size:2.5rem;margin-bottom:12px">🎬</div>
-              <p style="font-size:0.95rem">No movies in this genre right now.</p>
-            </div>
-          `;
-        }
+        updateNowShowingGrid();
       }
     });
   });
@@ -702,5 +731,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initCityPopup();      // Module 3: City selector popup
   initHeroSlider();     // Module 4: Hero auto-slider
   initMovieGrids();     // Module 5: Render movie cards
+  initNowShowingSeeAll();
   initGenreTabs();      // Module 6: Genre filter tabs
 });
