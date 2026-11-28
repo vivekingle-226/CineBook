@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movie Detail — CineBook</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Shared styles -->
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Movie detail specific styles -->
+    <link rel="stylesheet" href="css/detail.css" />
+  </head>
+
+  <body>
+
+    <!-- =============================================
+         NAVBAR (same as home)
+    ============================================= -->
+    <header class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="logo">🎬 <span>CineBook</span></a>
+
+        <div class="search-bar">
+          <input type="text" placeholder="Search movies..." class="search-input" />
+          <button class="search-btn">🔍</button>
+        </div>
+
+        <div class="nav-auth">
+          <button class="btn-login"  data-open="login">Login</button>
+          <button class="btn-signup" data-open="signup">Sign Up</button>
+        </div>
+
+        <button class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+
+    <!-- =============================================
+         HERO BACKDROP BANNER
+         Full-width blurred banner image of the movie
+    ============================================= -->
+    <section class="detail-hero" id="detailHero">
+
+      <!-- Blurred background image (injected by JS) -->
+      <div class="detail-hero-bg" id="detailHeroBg"></div>
+      <!-- Dark gradient overlay -->
+      <div class="detail-hero-overlay"></div>
+
+      <div class="detail-hero-content">
+
+        <!-- Movie Poster -->
+        <div class="detail-poster-wrap">
+          <img class="detail-poster" id="detailPoster" src="" alt="Movie Poster" />
+          <!-- Play trailer button on poster -->
+          <button class="play-trailer-btn" id="playTrailerBtn">▶️ Trailer</button>
+        </div>
+
+        <!-- Movie Info -->
+        <div class="detail-info">
+
+          <!-- Badges row -->
+          <div class="detail-badges">
+            <span class="detail-badge badge-genre" id="detailGenreBadge">Action</span>
+            <span class="detail-badge badge-lang"  id="detailLangBadge">Hindi</span>
+            <span class="detail-badge badge-cert">UA</span>
+          </div>
+
+          <!-- Title -->
+          <h1 class="detail-title" id="detailTitle">Movie Title</h1>
+
+          <!-- Meta row: rating | duration | year -->
+          <div class="detail-meta-row">
+            <span class="detail-rating" id="detailRating">
+              <span class="star">⭐</span> 8.5
+              <span class="rating-count">(12.4K votes)</span>
+            </span>
+            <span class="detail-sep">|</span>
+            <span class="detail-duration" id="detailDuration">2h 30m</span>
+            <span class="detail-sep">|</span>
+            <span class="detail-year" id="detailYear">2024</span>
+          </div>
+
+          <!-- Short description -->
+          <p class="detail-desc" id="detailDesc">Movie description goes here.</p>
+
+          <!-- Director & Cast quick info -->
+          <div class="detail-credits">
+            <div class="credit-item">
+              <span class="credit-label">Director</span>
+              <span class="credit-value" id="detailDirector">S.S. Rajamouli</span>
+            </div>
+            <div class="credit-item">
+              <span class="credit-label">Starring</span>
+              <span class="credit-value" id="detailStars">Prabhas, Deepika Padukone</span>
+            </div>
+            <div class="credit-item">
+              <span class="credit-label">Release</span>
+              <span class="credit-value" id="detailRelease">27 Jun 2024</span>
+            </div>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="detail-cta">
+            <button class="cta-book" id="ctaBookBtn">🎟 Book Tickets</button>
+            <button class="cta-wishlist" id="ctaWishlist" title="Add to Wishlist">♡ Wishlist</button>
+            <button class="cta-share" title="Share">↗️ Share</button>
+          </div>
+
+        </div><!-- end detail-info -->
+      </div><!-- end detail-hero-content -->
+    </section>
+
+
+    <!-- =============================================
+         TABS NAVIGATION
+         Overview | Showtimes | Cast & Crew
+    ============================================= -->
+    <div class="detail-tabs-bar" id="detailTabsBar">
+      <div class="detail-tabs-container">
+        <button class="detail-tab active" data-tab="overview">Overview</button>
+        <button class="detail-tab"        data-tab="showtimes">Showtimes</button>
+        <button class="detail-tab"        data-tab="cast">Cast & Crew</button>
+      </div>
+    </div>
+
+
+    <!-- =============================================
+         TAB PANELS
+    ============================================= -->
+    <main class="detail-main">
+      <div class="detail-content-container">
+
+        <!-- ---- TAB 1: OVERVIEW ---- -->
+        <div class="tab-panel active" id="tab-overview">
+          <div class="overview-layout">
+
+            <!-- Left: Story + More Info -->
+            <div class="overview-left">
+
+              <div class="detail-section">
+                <h3 class="detail-section-title">About the Movie</h3>
+                <p class="overview-story" id="overviewStory">Full story goes here...</p>
+              </div>
+
+              <!-- Genres list -->
+              <div class="detail-section">
+                <h3 class="detail-section-title">Genres</h3>
+                <div class="genre-tags" id="overviewGenres"></div>
+              </div>
+
+              <!-- Languages available -->
+              <div class="detail-section">
+                <h3 class="detail-section-title">Available In</h3>
+                <div class="lang-tags" id="overviewLangs"></div>
+              </div>
+
+            </div><!-- end overview-left -->
+
+            <!-- Right: Rating card -->
+            <div class="overview-right">
+              <div class="rating-card">
+                <div class="rating-card-title">CineBook Rating</div>
+                <div class="rating-big" id="ratingBig">8.5</div>
+                <div class="rating-stars" id="ratingStars"></div>
+                <div class="rating-votes" id="ratingVotes">12,400 votes</div>
+                <div class="rating-bar-wrap">
+                  <div class="rating-bar" id="ratingBar"></div>
+                </div>
+                <button class="rate-btn" onclick="alert('Rating feature coming soon!')">Rate this Movie</button>
+              </div>
+
+              <!-- Quick facts -->
+              <div class="facts-card">
+                <div class="fact-row"><span class="fact-label">Censor</span><span class="fact-value">UA</span></div>
+                <div class="fact-row"><span class="fact-label">Duration</span><span class="fact-value" id="factDuration">-</span></div>
+                <div class="fact-row"><span class="fact-label">Language</span><span class="fact-value" id="factLang">-</span></div>
+                <div class="fact-row"><span class="fact-label">Release</span><span class="fact-value" id="factRelease">-</span></div>
+              </div>
+            </div><!-- end overview-right -->
+
+          </div><!-- end overview-layout -->
+        </div><!-- end tab-overview -->
+
+
+        <!-- ---- TAB 2: SHOWTIMES ---- -->
+        <div class="tab-panel" id="tab-showtimes">
+
+          <!-- Date Picker Row -->
+          <div class="showtime-dates" id="showtimeDates">
+            <!-- Injected by JS — 7 day date chips -->
+          </div>
+
+          <!-- City + Format filters -->
+          <div class="showtime-filters">
+            <select class="showtime-select" id="showFormatFilter">
+              <option value="all">All Formats</option>
+              <option value="2d">2D</option>
+              <option value="3d">3D</option>
+              <option value="imax">IMAX</option>
+              <option value="4dx">4DX</option>
+            </select>
+            <select class="showtime-select" id="showLangFilter">
+              <option value="all">All Languages</option>
+              <option value="hindi">Hindi</option>
+              <option value="english">English</option>
+              <option value="telugu">Telugu</option>
+              <option value="tamil">Tamil</option>
+            </select>
+          </div>
+
+          <!-- Theater List (injected by JS) -->
+          <div class="theater-list" id="theaterList"></div>
+
+        </div><!-- end tab-showtimes -->
+
+
+        <!-- ---- TAB 3: CAST & CREW ---- -->
+        <div class="tab-panel" id="tab-cast">
+
+          <div class="detail-section">
+            <h3 class="detail-section-title">Cast</h3>
+            <div class="cast-grid" id="castGrid">
+              <!-- Injected by JS -->
+            </div>
+          </div>
+
+          <div class="detail-section">
+            <h3 class="detail-section-title">Crew</h3>
+            <div class="crew-list" id="crewList">
+              <!-- Injected by JS -->
+            </div>
+          </div>
+
+        </div><!-- end tab-cast -->
+
+      </div><!-- end detail-content-container -->
+    </main>
+
+
+    <!-- =============================================
+         TRAILER MODAL (opens on "Trailer" click)
+    ============================================= -->
+    <div class="trailer-overlay" id="trailerOverlay">
+      <div class="trailer-modal">
+        <button class="trailer-close" id="trailerClose">✕</button>
+        <div class="trailer-frame">
+          <!-- In production embed a real YouTube iframe here -->
+          <div class="trailer-placeholder">
+            <div class="trailer-play-icon">▶️</div>
+            <p>Trailer Player</p>
+            <span>Connect a YouTube embed URL to play the trailer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- =============================================
+         FOOTER (same as home)
+    ============================================= -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <div class="footer-logo">🎬 CineBook</div>
+          <p class="footer-tagline">Your ultimate destination for booking movie tickets online.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Refund Policy</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Movies</h4>
+          <ul>
+            <li><a href="index.html">Now Showing</a></li>
+            <li><a href="index.html">Coming Soon</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>©️ 2026 CineBook. All rights reserved.</p>
+      </div>
+    </footer>
+
+
+    <!-- JS -->
+    <script src="js/detail.js"></script>
+  </body>
+</html>
