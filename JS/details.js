@@ -472,6 +472,40 @@ function initWishlist() {
 
 
 /* ============================================================
+   📌 SHARE BUTTON
+   ============================================================ */
+function initShare() {
+  const btn = document.getElementById("ctaShare");
+  if (!btn) return;
+
+  btn.addEventListener("click", async () => {
+    const shareData = {
+      title: document.title,
+      text: `Watch ${document.title.replace(" — CineBook", "")} on CineBook`,
+      url: window.location.href,
+    };
+
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (error) {
+        if (error.name === "AbortError") return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      btn.textContent = "✓ Link Copied";
+      setTimeout(() => { btn.textContent = "↗️ Share"; }, 1800);
+    } catch {
+      window.prompt("Copy this movie link:", window.location.href);
+    }
+  });
+}
+
+
+/* ============================================================
    📌 BOOK TICKETS CTA → scroll to Showtimes tab
    ============================================================ */
 document.addEventListener("click", e => {
@@ -544,6 +578,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initTabs();
   initTrailerModal();
   initWishlist();
+  initShare();
   initNavbarScroll();
   initShowtimeFilters();
 
