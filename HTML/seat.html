@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Tickets — CineBook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/seat.css" />
+</head>
+<body>
+
+  <!-- 
+       NAVBAR
+  -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">🎬 <span>CineBook</span></a>
+      <div class="nav-auth">
+        <button class="btn-login"  data-open="login">Login</button>
+        <button class="btn-signup" data-open="signup">Sign Up</button>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- 
+       MOVIE INFO BAR
+       Sticky bar showing movie name + details at all times
+  -->
+  <div class="movie-bar" id="movieBar">
+    <div class="movie-bar-inner">
+      <div class="movie-bar-left">
+        <img class="movie-bar-poster" id="barPoster" src="" alt="" />
+        <div class="movie-bar-info">
+          <h2 class="movie-bar-title" id="barTitle">Loading...</h2>
+          <div class="movie-bar-meta" id="barMeta">—</div>
+        </div>
+      </div>
+      <!-- Breadcrumb: shows selected date/cinema/time -->
+      <div class="movie-bar-crumb" id="barCrumb"></div>
+    </div>
+  </div>
+
+
+  <!-- 
+       STEP PROGRESS INDICATOR
+       Shows which step the user is on (1–4)
+   -->
+  <div class="steps-bar">
+    <div class="steps-inner">
+
+      <div class="step active" id="step-indicator-1">
+        <div class="step-circle">1</div>
+        <span class="step-label">Date</span>
+      </div>
+      <div class="step-line" id="line-1"></div>
+
+      <div class="step" id="step-indicator-2">
+        <div class="step-circle">2</div>
+        <span class="step-label">Cinema</span>
+      </div>
+      <div class="step-line" id="line-2"></div>
+
+      <div class="step" id="step-indicator-3">
+        <div class="step-circle">3</div>
+        <span class="step-label">Timing</span>
+      </div>
+      <div class="step-line" id="line-3"></div>
+
+      <div class="step" id="step-indicator-4">
+        <div class="step-circle">4</div>
+        <span class="step-label">Seats</span>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- 
+       MAIN CONTENT
+   -->
+  <main class="seat-main">
+    <div class="seat-container">
+
+
+      <!--
+           STEP 1 — SELECT DATE
+       -->
+      <section class="booking-step active" id="step1">
+        <div class="step-header">
+          <h3 class="step-title">📅 Select Date</h3>
+          <p class="step-sub">Choose when you want to watch</p>
+        </div>
+
+        <!-- Date chips — 14 days -->
+        <div class="date-row" id="dateRow">
+          <!-- Injected by JS -->
+        </div>
+      </section>
+
+
+      <!-- 
+           STEP 2 — SELECT CINEMA
+           Hidden until Step 1 is done
+     -->
+      <section class="booking-step hidden" id="step2">
+        <div class="step-header">
+          <h3 class="step-title">🎭 Select Cinema</h3>
+          <p class="step-sub">Cinemas showing this movie near you</p>
+
+          <!-- Format filter chips -->
+          <div class="format-chips" id="formatChips">
+            <button class="fmt-chip active" data-fmt="all">All</button>
+            <button class="fmt-chip" data-fmt="IMAX">IMAX</button>
+            <button class="fmt-chip" data-fmt="4DX">4DX</button>
+            <button class="fmt-chip" data-fmt="3D">3D</button>
+            <button class="fmt-chip" data-fmt="2D">2D</button>
+          </div>
+        </div>
+
+        <!-- Cinema cards list -->
+        <div class="cinema-list" id="cinemaList">
+          <!-- Injected by JS -->
+        </div>
+      </section>
+
+
+      <!-- 
+           STEP 3 — SELECT SHOW TIMING
+           Hidden until Step 2 is done
+       -->
+      <section class="booking-step hidden" id="step3">
+        <div class="step-header">
+          <h3 class="step-title">🕐 Select Show Time</h3>
+          <p class="step-sub" id="step3Sub">Available shows at selected cinema</p>
+        </div>
+
+        <!-- Time period filters: Morning / Afternoon / Evening / Night -->
+        <div class="time-period-tabs" id="timePeriodTabs">
+          <button class="period-tab active" data-period="all">All</button>
+          <button class="period-tab" data-period="morning">🌅 Morning<br/><small>Before 12PM</small></button>
+          <button class="period-tab" data-period="afternoon">☀️ Afternoon<br/><small>12–4 PM</small></button>
+          <button class="period-tab" data-period="evening">🌆 Evening<br/><small>4–8 PM</small></button>
+          <button class="period-tab" data-period="night">🌙 Night<br/><small>After 8 PM</small></button>
+        </div>
+
+        <!-- Language filter -->
+        <div class="lang-filter-row" id="langFilterRow">
+          <!-- Injected by JS per cinema -->
+        </div>
+
+        <!-- Show time cards -->
+        <div class="show-cards-grid" id="showCardsGrid">
+          <!-- Injected by JS -->
+        </div>
+      </section>
+
+
+      <!-- 
+           STEP 4 — SEAT MAP
+           Hidden until Step 3 is done
+       -->
+      <section class="booking-step hidden" id="step4">
+
+        <!-- Booking summary bar above seat map -->
+        <div class="booking-summary-bar" id="bookingSummaryBar">
+          <!-- Injected by JS -->
+        </div>
+
+        <!-- Screen label -->
+        <div class="screen-wrap">
+          <div class="screen-graphic">
+            <div class="screen-label">SCREEN</div>
+          </div>
+          <p class="screen-caption">All eyes this way please!</p>
+        </div>
+
+        <!-- Seat Legend -->
+        <div class="seat-legend">
+          <div class="legend-item"><span class="legend-box available"></span> Available</div>
+          <div class="legend-item"><span class="legend-box selected"></span> Selected</div>
+          <div class="legend-item"><span class="legend-box booked"></span> Sold Out</div>
+        </div>
+
+        <!-- Seat Map container -->
+        <div class="seat-map-wrap" id="seatMapWrap">
+          <!-- Injected by JS per category (Gold / Diamond / Silver) -->
+        </div>
+
+        <!-- Ticket count selector + Total -->
+        <div class="ticket-count-bar">
+          <div class="ticket-count-left">
+            <span class="ticket-count-label">Tickets</span>
+            <div class="ticket-stepper">
+              <button class="stepper-btn" id="decreaseTickets">−</button>
+              <span class="ticket-count-num" id="ticketCount">1</span>
+              <button class="stepper-btn" id="increaseTickets">+</button>
+            </div>
+            <span class="ticket-max-hint">Max 10 per booking</span>
+          </div>
+          <div class="ticket-count-right">
+            <div class="total-label">Total</div>
+            <div class="total-amount" id="totalAmount">₹0</div>
+          </div>
+        </div>
+
+      </section>
+
+
+    </div><!-- end seat-container -->
+  </main>
+
+
+  <!-- 
+       STICKY BOTTOM ACTION BAR
+       "Proceed to Pay" — visible only when seats selected
+  -->
+  <div class="bottom-bar hidden" id="bottomBar">
+    <div class="bottom-bar-inner">
+      <div class="bottom-bar-info">
+        <div class="bottom-seats-label" id="bottomSeatsLabel">0 seats selected</div>
+        <div class="bottom-movie-label" id="bottomMovieLabel">—</div>
+      </div>
+      <div class="bottom-bar-right">
+        <div class="bottom-total" id="bottomTotal">₹0</div>
+        <button class="proceed-btn" id="proceedBtn">Proceed to Pay →</button>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="js/seat.js"></script>
+</body>
+</html>
