@@ -11,4 +11,260 @@
   
 
 </body>
+</html><!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CineBook — Book Movie Tickets Online</title>
+
+    <!-- ✅ Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ✅ Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+
+    <!-- ============================================================
+         🔵 SECTION 1: NAVBAR
+         Contains: Logo | City Selector | Search | Auth Buttons | Hamburger
+    ============================================================ -->
+    <header class="navbar" id="navbar">
+      <div class="nav-container">
+
+        <!-- Logo -->
+        <a href="index.html" class="logo">
+          🎬 <span>Cine<span>Book</span></span>
+        </a>
+
+        <!-- City Selector Button (opens popup) -->
+        <button class="city-btn" id="cityBtn" aria-label="Select City">
+          <span class="city-icon">📍</span>
+          <span class="city-name" id="cityName">Select City</span>
+          <span class="city-arrow">▾</span>
+        </button>
+
+        <!-- Search Bar -->
+        <div class="search-bar">
+          <input
+            type="text"
+            placeholder="Search movies, events, plays..."
+            class="search-input"
+            id="searchInput"
+          />
+          <button class="search-btn" aria-label="Search">🔍</button>
+        </div>
+
+        <!-- Auth Buttons (desktop) -->
+        <div class="nav-auth">
+          <button class="btn-login">Login</button>
+          <button class="btn-signup">Sign Up</button>
+        </div>
+
+        <!-- Hamburger Menu (mobile only) -->
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+      </div><!-- end nav-container -->
+
+      <!-- Mobile Menu Drawer -->
+      <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-search">
+          <input type="text" placeholder="Search movies..." />
+          <button>🔍</button>
+        </div>
+        <button class="mobile-city-btn" id="mobileCityBtn">📍 Select City</button>
+        <div class="mobile-auth">
+          <button class="btn-login">Login</button>
+          <button class="btn-signup">Sign Up</button>
+        </div>
+      </div>
+
+    </header><!-- end navbar -->
+
+
+    <!-- ============================================================
+         🟣 CITY SELECTOR POPUP
+         Appears as overlay when "Select City" is clicked
+    ============================================================ -->
+    <div class="city-overlay" id="cityOverlay">
+      <div class="city-popup">
+
+        <!-- Popup Header -->
+        <div class="city-popup-header">
+          <h3>Select Your City</h3>
+          <button class="city-close" id="cityClose">✕</button>
+        </div>
+
+        <!-- City Search -->
+        <input
+          type="text"
+          class="city-search-input"
+          id="citySearchInput"
+          placeholder="Search for your city..."
+        />
+
+        <!-- Popular Cities List -->
+        <p class="city-label">Popular Cities</p>
+        <div class="city-grid" id="cityGrid">
+          <!-- Cities are injected by JS -->
+        </div>
+
+      </div>
+    </div><!-- end city overlay -->
+
+
+    <!-- ============================================================
+         🔴 SECTION 2: HERO BANNER SLIDER
+         Full-width auto-sliding featured movie banner
+    ============================================================ -->
+    <section class="hero" id="hero">
+
+      <!-- Slides Container -->
+      <div class="hero-track" id="heroTrack">
+        <!-- Slides are injected by JS from main.js -->
+      </div>
+
+      <!-- Left / Right Arrow Controls -->
+      <button class="hero-arrow hero-arrow-left" id="heroPrev" aria-label="Previous">&#8249;</button>
+      <button class="hero-arrow hero-arrow-right" id="heroNext" aria-label="Next">&#8250;</button>
+
+      <!-- Dot Indicators -->
+      <div class="hero-dots" id="heroDots"></div>
+
+    </section><!-- end hero -->
+
+
+    <!-- ============================================================
+         🟠 SECTION 3: NOW SHOWING
+         Currently running movies — horizontal scroll on mobile, grid on desktop
+    ============================================================ -->
+    <section class="movies-section" id="nowShowing">
+      <div class="section-container">
+
+        <!-- Section Header -->
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="title-bar"></span> Now Showing
+          </h2>
+          <a href="#" class="see-all">See All →</a>
+        </div>
+
+        <!-- Genre Filter Tabs -->
+        <div class="genre-tabs">
+          <button class="genre-tab active" data-genre="all">All</button>
+          <button class="genre-tab" data-genre="action">Action</button>
+          <button class="genre-tab" data-genre="drama">Drama</button>
+          <button class="genre-tab" data-genre="comedy">Comedy</button>
+          <button class="genre-tab" data-genre="thriller">Thriller</button>
+          <button class="genre-tab" data-genre="horror">Horror</button>
+        </div>
+
+        <!-- Movie Cards Grid -->
+        <div class="movies-grid" id="nowShowingGrid">
+          <!-- Cards are injected by JS -->
+        </div>
+
+      </div>
+    </section><!-- end now showing -->
+
+
+    <!-- ============================================================
+         🟡 SECTION 4: COMING SOON
+         Upcoming movies — with "Notify Me" button
+    ============================================================ -->
+    <section class="movies-section coming-soon-section" id="comingSoon">
+      <div class="section-container">
+
+        <!-- Section Header -->
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="title-bar"></span> Coming Soon
+          </h2>
+          <a href="#" class="see-all">See All →</a>
+        </div>
+
+        <!-- Coming Soon Cards Grid -->
+        <div class="movies-grid" id="comingSoonGrid">
+          <!-- Cards are injected by JS -->
+        </div>
+
+      </div>
+    </section><!-- end coming soon -->
+
+
+    <!-- ============================================================
+         🟢 SECTION 5: FOOTER
+    ============================================================ -->
+    <footer class="footer">
+      <div class="footer-container">
+
+        <!-- Brand Column -->
+        <div class="footer-brand">
+          <div class="footer-logo">🎬 CineBook</div>
+          <p class="footer-tagline">Your ultimate destination for booking movie tickets online.</p>
+          <!-- Social Icons -->
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Facebook">f</a>
+            <a href="#" class="social-icon" aria-label="Twitter">𝕏</a>
+            <a href="#" class="social-icon" aria-label="Instagram">📷</a>
+            <a href="#" class="social-icon" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-links">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Help</h4>
+          <ul>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Refund Policy</a></li>
+            <li><a href="#">Terms of Use</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Movies</h4>
+          <ul>
+            <li><a href="#">Now Showing</a></li>
+            <li><a href="#">Coming Soon</a></li>
+            <li><a href="#">Top Rated</a></li>
+            <li><a href="#">Offers</a></li>
+          </ul>
+        </div>
+
+      </div><!-- end footer-container -->
+
+      <!-- Copyright Bar -->
+      <div class="footer-bottom">
+        <p>© 2026 CineBook. All rights reserved. Made with ❤️ for movie lovers.</p>
+      </div>
+
+    </footer><!-- end footer -->
+
+
+    <!-- ✅ Main JavaScript File -->
+    <script src="script.js"></script>
+
+  </body>
 </html>
