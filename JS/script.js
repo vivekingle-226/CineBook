@@ -13,7 +13,7 @@
 "use strict";
 
 /* 
-   📦 DATA — Movie & City Data
+    DATA — Movie & City Data
    In a real app this would come from an API fetch call.
    Here we use hardcoded data to simulate the backend response.
     */
