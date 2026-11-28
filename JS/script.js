@@ -1,4 +1,4 @@
-/* ============================================================
+/* 
    🎬 CineBook — Main JavaScript
    File: js/main.js
    Description: All interactivity for the Home Page:
@@ -8,15 +8,15 @@
      - Genre Filter Tabs
      - Navbar Scroll Behaviour
      - Hamburger Mobile Menu
-   ============================================================ */
+    */
 
 "use strict";
 
-/* ============================================================
+/* 
    📦 DATA — Movie & City Data
    In a real app this would come from an API fetch call.
    Here we use hardcoded data to simulate the backend response.
-   ============================================================ */
+    */
 
 /** @type {string[]} List of cities to show in the city popup */
 const CITIES = [
@@ -224,9 +224,9 @@ const COMING_SOON = [
 const notifiedMovies = new Set();
 
 
-/* ============================================================
+/* 
    🎯 DOM ELEMENTS — Cache all elements we'll use
-   ============================================================ */
+    */
 const DOM = {
   // Navbar
   navbar:        document.getElementById("navbar"),
@@ -255,10 +255,10 @@ const DOM = {
 };
 
 
-/* ============================================================
-   📌 MODULE 1: NAVBAR SCROLL BEHAVIOUR
+/* 
+    MODULE 1: NAVBAR SCROLL BEHAVIOUR
    Adds a background shadow when user scrolls down
-   ============================================================ */
+   */
 function initNavbarScroll() {
   const handleScroll = () => {
     // If scrolled more than 60px, add .scrolled class for heavier shadow
@@ -273,9 +273,9 @@ function initNavbarScroll() {
 }
 
 
-/* ============================================================
-   📌 MODULE 2: HAMBURGER MOBILE MENU TOGGLE
-   ============================================================ */
+/* 
+   MODULE 2: HAMBURGER MOBILE MENU TOGGLE
+    */
 function initHamburger() {
   DOM.hamburger.addEventListener("click", () => {
     // Toggle hamburger icon animation (3 lines → X)
@@ -291,9 +291,9 @@ function initHamburger() {
 }
 
 
-/* ============================================================
+/*
    📌 MODULE 3: CITY SELECTOR POPUP
-   ============================================================ */
+   */
 
 /** Renders city chips into the city grid */
 function renderCityGrid(cities) {
@@ -381,10 +381,10 @@ function initCityPopup() {
 }
 
 
-/* ============================================================
+/* 
    📌 MODULE 4: HERO BANNER SLIDER
    Auto-slides every 4 seconds | Manual prev/next | Dot nav
-   ============================================================ */
+   */
 
 /** Current slide index */
 let heroIndex = 0;
@@ -494,10 +494,10 @@ function initHeroSlider() {
 }
 
 
-/* ============================================================
-   📌 MODULE 5: MOVIE CARDS RENDERING
+/* 
+    MODULE 5: MOVIE CARDS RENDERING
    Renders Now Showing and Coming Soon card grids
-   ============================================================ */
+    */
 
 /**
  * Creates a "Now Showing" movie card HTML string
@@ -637,10 +637,10 @@ function initMovieGrids() {
 }
 
 
-/* ============================================================
+/* 
    📌 MODULE 6: GENRE FILTER TABS
    Filters the Now Showing grid by genre
-   ============================================================ */
+    */
 function initGenreTabs() {
   const tabs = document.querySelectorAll(".genre-tab");
 
@@ -666,10 +666,10 @@ function initGenreTabs() {
 }
 
 
-/* ============================================================
-   📌 MODULE 7: ACTION HANDLERS
+/*
+    MODULE 7: ACTION HANDLERS
    Handlers for Book Now and Notify Me buttons
-   ============================================================ */
+    */
 
 /**
  * Handles "Book Now" button click
@@ -705,9 +705,9 @@ function notifyMe(movieId, btn) {
 }
 
 
-/* ============================================================
+/* 
    📌 MODULE 8: UTILITY HELPERS
-   ============================================================ */
+    */
 
 /**
  * Capitalises the first letter of a string
@@ -720,9 +720,9 @@ function capitalise(str) {
 }
 
 
-/* ============================================================
+/* 
    🚀 INIT — Run everything when DOM is ready
-   ============================================================ */
+   */
 document.addEventListener("DOMContentLoaded", () => {
   console.log("🎬 CineBook initialised");
 
