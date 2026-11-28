@@ -1,257 +1,394 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CineBook — Book Movie Tickets Online</title>
 
-    <!-- ✅ Google Fonts: Poppins -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineBook — Book Movie Tickets Online</title>
 
-    <!-- ✅ Main Stylesheet -->
-    <link rel="stylesheet" href="../CSS/style.css" />
-  </head>
+  <!-- ✅ Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
 
-  <body>
+  <!-- ✅ Main Stylesheet -->
+  <link rel="stylesheet" href="../CSS/style.css" />
+</head>
 
-    <!-- ============================================================
+<body>
+
+  <!-- ============================================================
          🔵 SECTION 1: NAVBAR
          Contains: Logo | City Selector | Search | Auth Buttons | Hamburger
     ============================================================ -->
-    <header class="navbar" id="navbar">
-      <div class="nav-container">
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
 
-        <!-- Logo -->
-        <a href="index.html" class="logo">
-          🎬 <span>Cine<span>Book</span></span>
-        </a>
+      <!-- Logo -->
+      <a href="index.html" class="logo">
+        🎬 <span>Cine<span>Book</span></span>
+      </a>
 
-        <!-- City Selector Button (opens popup) -->
-        <button class="city-btn" id="cityBtn" aria-label="Select City">
-          <span class="city-icon">📍</span>
-          <span class="city-name" id="cityName">Select City</span>
-          <span class="city-arrow">▾</span>
-        </button>
+      <!-- City Selector Button (opens popup) -->
+      <button class="city-btn" id="cityBtn" aria-label="Select City">
+        <span class="city-icon">📍</span>
+        <span class="city-name" id="cityName">Select City</span>
+        <span class="city-arrow">▾</span>
+      </button>
 
-        <!-- Search Bar -->
-        <div class="search-bar">
-          <input
-            type="text"
-            placeholder="Search movies, events, plays..."
-            class="search-input"
-            id="searchInput"
-          />
-          <button class="search-btn" aria-label="Search">🔍</button>
-        </div>
-
-        <!-- Auth Buttons (desktop) -->
-        <div class="nav-auth">
-          <button class="btn-login"  data-open="login">Login</button>
-          <button class="btn-signup" data-open="signup">Sign Up</button>
-        </div>
-
-        <!-- Hamburger Menu (mobile only) -->
-        <button class="hamburger" id="hamburger" aria-label="Menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-
-      </div><!-- end nav-container -->
-
-      <!-- Mobile Menu Drawer -->
-      <div class="mobile-menu" id="mobileMenu">
-        <div class="mobile-search">
-          <input type="text" placeholder="Search movies..." />
-          <button>🔍</button>
-        </div>
-        <button class="mobile-city-btn" id="mobileCityBtn">📍 Select City</button>
-        <div class="mobile-auth">
-          <button class="btn-login"  data-open="login">Login</button>
-          <button class="btn-signup" data-open="signup">Sign Up</button>
-        </div>
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <input type="text" placeholder="Search movies, events, plays..." class="search-input" id="searchInput" />
+        <button class="search-btn" aria-label="Search">🔍</button>
       </div>
 
-    </header><!-- end navbar -->
+      <!-- Auth Buttons (desktop) -->
+      <div class="nav-auth">
+        <button class="btn-login" data-open="login">Login</button>
+        <button class="btn-signup" data-open="signup">Sign Up</button>
+      </div>
+
+      <!-- Hamburger Menu (mobile only) -->
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+    </div><!-- end nav-container -->
+
+    <!-- Mobile Menu Drawer -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-search">
+        <input type="text" placeholder="Search movies..." />
+        <button>🔍</button>
+      </div>
+      <button class="mobile-city-btn" id="mobileCityBtn">📍 Select City</button>
+      <div class="mobile-auth">
+        <button class="btn-login" data-open="login">Login</button>
+        <button class="btn-signup" data-open="signup">Sign Up</button>
+      </div>
+    </div>
+
+  </header><!-- end navbar -->
 
 
-    <!-- ============================================================
+  <!-- ============================================================
          🟣 CITY SELECTOR POPUP
          Appears as overlay when "Select City" is clicked
     ============================================================ -->
-    <div class="city-overlay" id="cityOverlay">
-      <div class="city-popup">
+  <div class="city-overlay" id="cityOverlay">
+    <div class="city-popup">
 
-        <!-- Popup Header -->
-        <div class="city-popup-header">
-          <h3>Select Your City</h3>
-          <button class="city-close" id="cityClose">✕</button>
-        </div>
-
-        <!-- City Search -->
-        <input
-          type="text"
-          class="city-search-input"
-          id="citySearchInput"
-          placeholder="Search for your city..."
-        />
-
-        <!-- Popular Cities List -->
-        <p class="city-label">Popular Cities</p>
-        <div class="city-grid" id="cityGrid">
-          <!-- Cities are injected by JS -->
-        </div>
-
+      <!-- Popup Header -->
+      <div class="city-popup-header">
+        <h3>Select Your City</h3>
+        <button class="city-close" id="cityClose">✕</button>
       </div>
-    </div><!-- end city overlay -->
+
+      <!-- City Search -->
+      <input type="text" class="city-search-input" id="citySearchInput" placeholder="Search for your city..." />
+
+      <!-- Popular Cities List -->
+      <p class="city-label">Popular Cities</p>
+      <div class="city-grid" id="cityGrid">
+        <!-- Cities are injected by JS -->
+      </div>
+
+    </div>
+  </div><!-- end city overlay -->
 
 
-    <!-- ============================================================
+  <!-- ============================================================
          🔴 SECTION 2: HERO BANNER SLIDER
          Full-width auto-sliding featured movie banner
     ============================================================ -->
-    <section class="hero" id="hero">
+  <section class="hero" id="hero">
 
-      <!-- Slides Container -->
-      <div class="hero-track" id="heroTrack">
-        <!-- Slides are injected by JS from main.js -->
-      </div>
+    <!-- Slides Container -->
+    <div class="hero-track" id="heroTrack">
+      <!-- Slides are injected by JS from main.js -->
+    </div>
 
-      <!-- Left / Right Arrow Controls -->
-      <button class="hero-arrow hero-arrow-left" id="heroPrev" aria-label="Previous">&#8249;</button>
-      <button class="hero-arrow hero-arrow-right" id="heroNext" aria-label="Next">&#8250;</button>
+    <!-- Left / Right Arrow Controls -->
+    <button class="hero-arrow hero-arrow-left" id="heroPrev" aria-label="Previous">&#8249;</button>
+    <button class="hero-arrow hero-arrow-right" id="heroNext" aria-label="Next">&#8250;</button>
 
-      <!-- Dot Indicators -->
-      <div class="hero-dots" id="heroDots"></div>
+    <!-- Dot Indicators -->
+    <div class="hero-dots" id="heroDots"></div>
 
-    </section><!-- end hero -->
+  </section><!-- end hero -->
 
 
-    <!-- ============================================================
+  <!-- ============================================================
          🟠 SECTION 3: NOW SHOWING
          Currently running movies — horizontal scroll on mobile, grid on desktop
     ============================================================ -->
-    <section class="movies-section" id="nowShowing">
-      <div class="section-container">
+  <section class="movies-section" id="nowShowing">
+    <div class="section-container">
 
-        <!-- Section Header -->
-        <div class="section-header">
-          <h2 class="section-title">
-            <span class="title-bar"></span> Now Showing
-          </h2>
-          <a href="#" class="see-all" id="nowShowingSeeAll">See All →</a>
-        </div>
-
-        <!-- Genre Filter Tabs -->
-        <div class="genre-tabs">
-          <button class="genre-tab active" data-genre="all">All</button>
-          <button class="genre-tab" data-genre="action">Action</button>
-          <button class="genre-tab" data-genre="drama">Drama</button>
-          <button class="genre-tab" data-genre="comedy">Comedy</button>
-          <button class="genre-tab" data-genre="thriller">Thriller</button>
-          <button class="genre-tab" data-genre="horror">Horror</button>
-        </div>
-
-        <!-- Movie Cards Grid -->
-        <div class="movies-grid" id="nowShowingGrid">
-          <!-- Cards are injected by JS -->
-        </div>
-
+      <!-- Section Header -->
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="title-bar"></span> Now Showing
+        </h2>
+        <a href="#" class="see-all" id="nowShowingSeeAll">See All →</a>
       </div>
-    </section><!-- end now showing -->
+
+      <!-- Genre Filter Tabs -->
+      <div class="genre-tabs">
+        <button class="genre-tab active" data-genre="all">All</button>
+        <button class="genre-tab" data-genre="action">Action</button>
+        <button class="genre-tab" data-genre="drama">Drama</button>
+        <button class="genre-tab" data-genre="comedy">Comedy</button>
+        <button class="genre-tab" data-genre="thriller">Thriller</button>
+        <button class="genre-tab" data-genre="horror">Horror</button>
+      </div>
+
+      <!-- Movie Cards Grid -->
+      <div class="movies-grid" id="nowShowingGrid">
+        <!-- Cards are injected by JS -->
+      </div>
+
+    </div>
+  </section><!-- end now showing -->
 
 
-    <!-- ============================================================
+  <!-- ============================================================
          🟡 SECTION 4: COMING SOON
          Upcoming movies — with "Notify Me" button
     ============================================================ -->
-    <section class="movies-section coming-soon-section" id="comingSoon">
-      <div class="section-container">
+  <section class="movies-section coming-soon-section" id="comingSoon">
+    <div class="section-container">
 
-        <!-- Section Header -->
-        <div class="section-header">
-          <h2 class="section-title">
-            <span class="title-bar"></span> Coming Soon
-          </h2>
-          <a href="#" class="see-all">See All →</a>
-        </div>
-
-        <!-- Coming Soon Cards Grid -->
-        <div class="movies-grid" id="comingSoonGrid">
-          <!-- Cards are injected by JS -->
-        </div>
-
+      <!-- Section Header -->
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="title-bar"></span> Coming Soon
+        </h2>
+        <a href="#" class="see-all">See All →</a>
       </div>
-    </section><!-- end coming soon -->
+
+      <!-- Coming Soon Cards Grid -->
+      <div class="movies-grid" id="comingSoonGrid">
+        <!-- Cards are injected by JS -->
+      </div>
+
+    </div>
+  </section><!-- end coming soon -->
 
 
-    <!-- ============================================================
+  <!-- ============================================================
          🟢 SECTION 5: FOOTER
     ============================================================ -->
-    <footer class="footer">
-      <div class="footer-container">
+  <footer class="footer">
+    <div class="footer-container">
 
-        <!-- Brand Column -->
-        <div class="footer-brand">
-          <div class="footer-logo">🎬 CineBook</div>
-          <p class="footer-tagline">Your ultimate destination for booking movie tickets online.</p>
-          <!-- Social Icons -->
-          <div class="social-links">
-            <a href="#" class="social-icon" aria-label="Facebook">f</a>
-            <a href="#" class="social-icon" aria-label="Twitter">𝕏</a>
-            <a href="#" class="social-icon" aria-label="Instagram">📷</a>
-            <a href="#" class="social-icon" aria-label="YouTube">▶</a>
-          </div>
+      <!-- Brand Column -->
+      <div class="footer-brand">
+        <div class="footer-logo">🎬 CineBook</div>
+        <p class="footer-tagline">Your ultimate destination for booking movie tickets online.</p>
+        <!-- Social Icons -->
+        <div class="social-links">
+          <a href="#" class="social-icon" aria-label="Facebook">f</a>
+          <a href="#" class="social-icon" aria-label="Twitter">𝕏</a>
+          <a href="#" class="social-icon" aria-label="Instagram">📷</a>
+          <a href="#" class="social-icon" aria-label="YouTube">▶</a>
         </div>
-
-        <!-- Quick Links -->
-        <div class="footer-links">
-          <h4>Company</h4>
-          <ul>
-            <li><a href="#">About Us</a></li>
-            <li><a href="#">Careers</a></li>
-            <li><a href="#">Press</a></li>
-            <li><a href="#">Blog</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-links">
-          <h4>Help</h4>
-          <ul>
-            <li><a href="#">FAQs</a></li>
-            <li><a href="#">Contact Us</a></li>
-            <li><a href="#">Refund Policy</a></li>
-            <li><a href="#">Terms of Use</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-links">
-          <h4>Movies</h4>
-          <ul>
-            <li><a href="#">Now Showing</a></li>
-            <li><a href="#">Coming Soon</a></li>
-            <li><a href="#">Top Rated</a></li>
-            <li><a href="#">Offers</a></li>
-          </ul>
-        </div>
-
-      </div><!-- end footer-container -->
-
-      <!-- Copyright Bar -->
-      <div class="footer-bottom">
-        <p>© 2026 CineBook. All rights reserved. Made with ❤️ for movie lovers.</p>
       </div>
 
-    </footer><!-- end footer -->
+      <!-- Quick Links -->
+      <div class="footer-links">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
 
+      <div class="footer-links">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Refund Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+        </ul>
+      </div>
 
-    <!-- ✅ Main JavaScript File -->
-    <script src="../JS/script.js"></script>
+      <div class="footer-links">
+        <h4>Movies</h4>
+        <ul>
+          <li><a href="#">Now Showing</a></li>
+          <li><a href="#">Coming Soon</a></li>
+          <li><a href="#">Top Rated</a></li>
+          <li><a href="#">Offers</a></li>
+        </ul>
+      </div>
 
-  </body>
+    </div><!-- end footer-container -->
+
+    <!-- Copyright Bar -->
+    <div class="footer-bottom">
+      <p>© 2026 CineBook. All rights reserved. Made with ❤️ for movie lovers.</p>
+    </div>
+
+  </footer><!-- end footer -->
+  <!-- AUTH MODAL — Login / Sign Up -->
+  <div class="auth-overlay" id="authOverlay">
+    <div class="auth-modal" id="authModal">
+
+      <button class="auth-close" id="authClose">✕</button>
+
+      <!-- Left brand panel -->
+      <div class="auth-left">
+        <div class="auth-logo">🎬 CineBook</div>
+        <p class="auth-brand-tagline">Your favourite movies,<br />one click away.</p>
+      </div>
+
+      <!-- Right forms panel -->
+      <div class="auth-right">
+
+        <!-- Tab switcher -->
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tabLogin">Login</button>
+          <button class="auth-tab" id="tabSignup">Sign Up</button>
+          <span class="auth-tab-indicator" id="authTabIndicator"></span>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form class="auth-form active" id="loginForm" novalidate>
+          <h2 class="auth-form-title">Welcome Back 👋</h2>
+          <p class="auth-form-sub">Login to book your tickets</p>
+
+          <div class="auth-field" id="loginEmailField">
+            <label for="loginEmail">Email Address</label>
+            <div class="auth-input-wrap">
+              <span class="auth-input-icon">📧</span>
+              <input type="email" id="loginEmail" placeholder="you@example.com" />
+            </div>
+            <span class="auth-error" id="loginEmailErr"></span>
+          </div>
+
+          <div class="auth-field" id="loginPassField">
+            <label for="loginPass">Password</label>
+            <div class="auth-input-wrap">
+              <span class="auth-input-icon">🔒</span>
+              <input type="password" id="loginPass" placeholder="Enter your password" />
+              <button type="button" class="toggle-pass" data-target="loginPass">👁</button>
+            </div>
+            <span class="auth-error" id="loginPassErr"></span>
+          </div>
+
+          <div class="auth-forgot"><a href="#">Forgot password?</a></div>
+
+          <button type="submit" class="auth-submit" id="loginSubmit">
+            <span class="btn-text">Login</span>
+            <span class="btn-loader"></span>
+          </button>
+
+          <div class="auth-divider"><span>or continue with</span></div>
+
+          <div class="auth-social">
+            <button type="button" class="social-auth-btn">🌐 Google</button>
+            <button type="button" class="social-auth-btn">📘 Facebook</button>
+          </div>
+
+          <p class="auth-switch">Don't have an account?
+            <button type="button" class="auth-switch-btn" data-switch="signup">Sign Up</button>
+          </p>
+        </form>
+
+        <!-- SIGN UP FORM -->
+        <form class="auth-form" id="signupForm" novalidate>
+          <h2 class="auth-form-title">Create Account 🎉</h2>
+          <p class="auth-form-sub">Join CineBook — it's free!</p>
+
+          <div class="auth-field" id="signupNameField">
+            <label for="signupName">Full Name</label>
+            <div class="auth-input-wrap">
+              <span class="auth-input-icon">👤</span>
+              <input type="text" id="signupName" placeholder="Your full name" />
+            </div>
+            <span class="auth-error" id="signupNameErr"></span>
+          </div>
+
+          <div class="auth-field" id="signupEmailField">
+            <label for="signupEmail">Email Address</label>
+            <div class="auth-input-wrap">
+              <span class="auth-input-icon">📧</span>
+              <input type="email" id="signupEmail" placeholder="you@example.com" />
+            </div>
+            <span class="auth-error" id="signupEmailErr"></span>
+          </div>
+
+          <div class="auth-field" id="signupPhoneField">
+            <label for="signupPhone">Mobile Number</label>
+            <div class="auth-input-wrap">
+              <span class="auth-input-icon">📱</span>
+              <span class="auth-country-code">+91</span>
+              <input type="tel" id="signupPhone" placeholder="10-digit number" maxlength="10" />
+            </div>
+            <span class="auth-error" id="signupPhoneErr"></span>
+          </div>
+
+          <div class="auth-field" id="signupPassField">
+            <label for="signupPass">Password</label>
+            <div class="auth-input-wrap">
+              <span class="auth-input-icon">🔒</span>
+              <input type="password" id="signupPass" placeholder="Min. 8 characters" />
+              <button type="button" class="toggle-pass" data-target="signupPass">👁</button>
+            </div>
+            <div class="pass-strength" id="passStrength">
+              <div class="pass-strength-bar" id="passStrengthBar"></div>
+            </div>
+            <span class="pass-strength-label" id="passStrengthLabel"></span>
+            <span class="auth-error" id="signupPassErr"></span>
+          </div>
+
+          <div class="auth-field" id="signupConfirmField">
+            <label for="signupConfirm">Confirm Password</label>
+            <div class="auth-input-wrap">
+              <span class="auth-input-icon">🔒</span>
+              <input type="password" id="signupConfirm" placeholder="Re-enter password" />
+            </div>
+            <span class="auth-error" id="signupConfirmErr"></span>
+          </div>
+
+          <label class="auth-checkbox">
+            <input type="checkbox" id="signupTerms" />
+            <span class="checkmark"></span>
+            I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a>
+          </label>
+          <span class="auth-error" id="signupTermsErr"></span>
+
+          <button type="submit" class="auth-submit" id="signupSubmit">
+            <span class="btn-text">Create Account</span>
+            <span class="btn-loader"></span>
+          </button>
+
+          <p class="auth-switch">Already have an account?
+            <button type="button" class="auth-switch-btn" data-switch="login">Login</button>
+          </p>
+        </form>
+
+        <!-- SUCCESS SCREEN -->
+        <div class="auth-success" id="authSuccess">
+          <div class="success-icon">✅</div>
+          <h3 id="successTitle"></h3>
+          <p id="successMsg"></p>
+        </div>
+
+      </div><!-- end auth-right -->
+    </div><!-- end auth-modal -->
+  </div><!-- end auth-overlay -->
+
+  <!-- ✅ Main JavaScript File -->
+  <script src="../JS/script.js"></script>
+
+</body>
+
 </html>
