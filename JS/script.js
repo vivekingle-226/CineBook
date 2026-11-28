@@ -20,18 +20,18 @@
 
 /** @type {string[]} List of cities to show in the city popup */
 const CITIES = [
-  { name: "Mumbai",    icon: "🌆" },
-  { name: "Delhi",     icon: "🏛️" },
+  { name: "Mumbai", icon: "🌆" },
+  { name: "Delhi", icon: "🏛️" },
   { name: "Bangalore", icon: "🌿" },
   { name: "Hyderabad", icon: "🕌" },
-  { name: "Chennai",   icon: "🌊" },
-  { name: "Kolkata",   icon: "🌉" },
-  { name: "Pune",      icon: "🏙️" },
+  { name: "Chennai", icon: "🌊" },
+  { name: "Kolkata", icon: "🌉" },
+  { name: "Pune", icon: "🏙️" },
   { name: "Ahmedabad", icon: "🏗️" },
-  { name: "Jaipur",    icon: "🏯" },
-  { name: "Surat",     icon: "💎" },
-  { name: "Lucknow",   icon: "🕌" },
-  { name: "Chandigarh",icon: "🌳" },
+  { name: "Jaipur", icon: "🏯" },
+  { name: "Surat", icon: "💎" },
+  { name: "Lucknow", icon: "🕌" },
+  { name: "Chandigarh", icon: "🌳" },
 ];
 
 /**
@@ -229,28 +229,28 @@ const notifiedMovies = new Set();
     */
 const DOM = {
   // Navbar
-  navbar:        document.getElementById("navbar"),
-  hamburger:     document.getElementById("hamburger"),
-  mobileMenu:    document.getElementById("mobileMenu"),
+  navbar: document.getElementById("navbar"),
+  hamburger: document.getElementById("hamburger"),
+  mobileMenu: document.getElementById("mobileMenu"),
   mobileCityBtn: document.getElementById("mobileCityBtn"),
 
   // City Popup
-  cityBtn:        document.getElementById("cityBtn"),
-  cityName:       document.getElementById("cityName"),
-  cityOverlay:    document.getElementById("cityOverlay"),
-  cityClose:      document.getElementById("cityClose"),
-  citySearchInput:document.getElementById("citySearchInput"),
-  cityGrid:       document.getElementById("cityGrid"),
+  cityBtn: document.getElementById("cityBtn"),
+  cityName: document.getElementById("cityName"),
+  cityOverlay: document.getElementById("cityOverlay"),
+  cityClose: document.getElementById("cityClose"),
+  citySearchInput: document.getElementById("citySearchInput"),
+  cityGrid: document.getElementById("cityGrid"),
 
   // Hero Slider
-  heroTrack:  document.getElementById("heroTrack"),
-  heroPrev:   document.getElementById("heroPrev"),
-  heroNext:   document.getElementById("heroNext"),
-  heroDots:   document.getElementById("heroDots"),
+  heroTrack: document.getElementById("heroTrack"),
+  heroPrev: document.getElementById("heroPrev"),
+  heroNext: document.getElementById("heroNext"),
+  heroDots: document.getElementById("heroDots"),
 
   // Movie Grids
-  nowShowingGrid:  document.getElementById("nowShowingGrid"),
-  comingSoonGrid:  document.getElementById("comingSoonGrid"),
+  nowShowingGrid: document.getElementById("nowShowingGrid"),
+  comingSoonGrid: document.getElementById("comingSoonGrid"),
   nowShowingSeeAll: document.getElementById("nowShowingSeeAll"),
 };
 
@@ -733,3 +733,191 @@ document.addEventListener("DOMContentLoaded", () => {
   initNowShowingSeeAll();
   initGenreTabs();      // Module 6: Genre filter tabs
 });
+/* ===== AUTH MODAL ===== */
+const AUTH = {
+  overlay: document.getElementById("authOverlay"),
+  close: document.getElementById("authClose"),
+  tabLogin: document.getElementById("tabLogin"),
+  tabSignup: document.getElementById("tabSignup"),
+  tabsWrap: document.querySelector(".auth-tabs"),
+  loginForm: document.getElementById("loginForm"),
+  signupForm: document.getElementById("signupForm"),
+  successScreen: document.getElementById("authSuccess"),
+  successTitle: document.getElementById("successTitle"),
+  successMsg: document.getElementById("successMsg"),
+  loginEmail: document.getElementById("loginEmail"),
+  loginPass: document.getElementById("loginPass"),
+  loginEmailErr: document.getElementById("loginEmailErr"),
+  loginPassErr: document.getElementById("loginPassErr"),
+  loginSubmit: document.getElementById("loginSubmit"),
+  signupName: document.getElementById("signupName"),
+  signupEmail: document.getElementById("signupEmail"),
+  signupPhone: document.getElementById("signupPhone"),
+  signupPass: document.getElementById("signupPass"),
+  signupConfirm: document.getElementById("signupConfirm"),
+  signupTerms: document.getElementById("signupTerms"),
+  signupNameErr: document.getElementById("signupNameErr"),
+  signupEmailErr: document.getElementById("signupEmailErr"),
+  signupPhoneErr: document.getElementById("signupPhoneErr"),
+  signupPassErr: document.getElementById("signupPassErr"),
+  signupConfirmErr: document.getElementById("signupConfirmErr"),
+  signupTermsErr: document.getElementById("signupTermsErr"),
+  signupSubmit: document.getElementById("signupSubmit"),
+  passStrength: document.getElementById("passStrength"),
+  passStrengthLabel: document.getElementById("passStrengthLabel"),
+};
+
+function openAuthModal(tab = "login") {
+  AUTH.overlay.classList.add("active");
+  document.body.style.overflow = "hidden";
+  switchTab(tab);
+  AUTH.successScreen.classList.remove("show");
+}
+function closeAuthModal() {
+  AUTH.overlay.classList.remove("active");
+  document.body.style.overflow = "";
+  setTimeout(() => {
+    [AUTH.loginForm, AUTH.signupForm].forEach(f => f.reset());
+    clearErrors();
+    updateStrength("");
+  }, 300);
+}
+function switchTab(tab) {
+  AUTH.tabLogin.classList.toggle("active", tab === "login");
+  AUTH.tabSignup.classList.toggle("active", tab === "signup");
+  AUTH.tabsWrap.classList.toggle("signup-active", tab === "signup");
+  AUTH.loginForm.classList.toggle("active", tab === "login");
+  AUTH.signupForm.classList.toggle("active", tab === "signup");
+  AUTH.successScreen.classList.remove("show");
+  clearErrors();
+}
+function clearErrors() {
+  document.querySelectorAll(".auth-error").forEach(e => e.textContent = "");
+  document.querySelectorAll(".auth-field").forEach(f => f.classList.remove("invalid", "valid"));
+}
+function setField(fieldId, errEl, msg) {
+  const field = document.getElementById(fieldId);
+  if (!field || !errEl) return;
+  if (msg) {
+    errEl.textContent = msg;
+    field.classList.add("invalid"); field.classList.remove("valid");
+  } else {
+    errEl.textContent = "";
+    field.classList.remove("invalid"); field.classList.add("valid");
+  }
+}
+const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+const isPhone = v => /^[6-9]\d{9}$/.test(v.trim());
+
+function validateLogin() {
+  let ok = true;
+  const e = AUTH.loginEmail.value, p = AUTH.loginPass.value;
+  if (!e.trim()) { setField("loginEmailField", AUTH.loginEmailErr, "Email is required."); ok = false; }
+  else if (!isEmail(e)) { setField("loginEmailField", AUTH.loginEmailErr, "Enter a valid email."); ok = false; }
+  else setField("loginEmailField", AUTH.loginEmailErr, "");
+
+  if (!p) { setField("loginPassField", AUTH.loginPassErr, "Password is required."); ok = false; }
+  else if (p.length < 6) { setField("loginPassField", AUTH.loginPassErr, "Min. 6 characters."); ok = false; }
+  else setField("loginPassField", AUTH.loginPassErr, "");
+  return ok;
+}
+function validateSignup() {
+  let ok = true;
+  const n = AUTH.signupName.value, e = AUTH.signupEmail.value,
+    ph = AUTH.signupPhone.value, p = AUTH.signupPass.value, c = AUTH.signupConfirm.value;
+
+  if (!n.trim()) { setField("signupNameField", AUTH.signupNameErr, "Name is required."); ok = false; }
+  else setField("signupNameField", AUTH.signupNameErr, "");
+  if (!e.trim()) { setField("signupEmailField", AUTH.signupEmailErr, "Email is required."); ok = false; }
+  else if (!isEmail(e)) { setField("signupEmailField", AUTH.signupEmailErr, "Enter a valid email."); ok = false; }
+  else setField("signupEmailField", AUTH.signupEmailErr, "");
+  if (!ph.trim()) { setField("signupPhoneField", AUTH.signupPhoneErr, "Mobile number required."); ok = false; }
+  else if (!isPhone(ph)) { setField("signupPhoneField", AUTH.signupPhoneErr, "Enter valid 10-digit no."); ok = false; }
+  else setField("signupPhoneField", AUTH.signupPhoneErr, "");
+  if (!p) { setField("signupPassField", AUTH.signupPassErr, "Password is required."); ok = false; }
+  else if (p.length < 8) { setField("signupPassField", AUTH.signupPassErr, "Min. 8 characters."); ok = false; }
+  else setField("signupPassField", AUTH.signupPassErr, "");
+  if (!c) { setField("signupConfirmField", AUTH.signupConfirmErr, "Please confirm password."); ok = false; }
+  else if (c !== p) { setField("signupConfirmField", AUTH.signupConfirmErr, "Passwords do not match."); ok = false; }
+  else setField("signupConfirmField", AUTH.signupConfirmErr, "");
+  if (!AUTH.signupTerms.checked) { document.getElementById("signupTermsErr").textContent = "You must agree to terms."; ok = false; }
+  else document.getElementById("signupTermsErr").textContent = "";
+  return ok;
+}
+function updateStrength(pass) {
+  if (!pass) { AUTH.passStrength.className = "pass-strength"; AUTH.passStrengthLabel.textContent = ""; return; }
+  let s = 0;
+  if (pass.length >= 8) s++;
+  if (/[A-Z]/.test(pass)) s++;
+  if (/[0-9]/.test(pass)) s++;
+  if (/[^A-Za-z0-9]/.test(pass)) s++;
+  const levels = ["", "strength-weak", "strength-fair", "strength-fair", "strength-strong"];
+  const labels = ["", "Weak", "Fair", "Fair", "Strong 💪"];
+  AUTH.passStrength.className = "pass-strength " + levels[s];
+  AUTH.passStrengthLabel.textContent = labels[s];
+}
+function fakeSubmit(btn, cb) {
+  btn.classList.add("loading"); btn.disabled = true;
+  setTimeout(() => { btn.classList.remove("loading"); btn.disabled = false; cb(); }, 1500);
+}
+function showSuccess(title, msg) {
+  AUTH.loginForm.classList.remove("active");
+  AUTH.signupForm.classList.remove("active");
+  AUTH.successTitle.textContent = title;
+  AUTH.successMsg.textContent = msg;
+  AUTH.successScreen.classList.add("show");
+  setTimeout(closeAuthModal, 2500);
+}
+
+function initAuthModal() {
+  // Open modal from navbar buttons
+  document.querySelectorAll("[data-open='login']").forEach(b => b.addEventListener("click", () => openAuthModal("login")));
+  document.querySelectorAll("[data-open='signup']").forEach(b => b.addEventListener("click", () => openAuthModal("signup")));
+
+  // Close
+  AUTH.close.addEventListener("click", closeAuthModal);
+  AUTH.overlay.addEventListener("click", e => { if (e.target === AUTH.overlay) closeAuthModal(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeAuthModal(); });
+
+  // Tab switch
+  AUTH.tabLogin.addEventListener("click", () => switchTab("login"));
+  AUTH.tabSignup.addEventListener("click", () => switchTab("signup"));
+  document.querySelectorAll(".auth-switch-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.switch)));
+
+  // Password strength
+  AUTH.signupPass.addEventListener("input", () => updateStrength(AUTH.signupPass.value));
+
+  // Phone — digits only
+  AUTH.signupPhone.addEventListener("input", () => {
+    AUTH.signupPhone.value = AUTH.signupPhone.value.replace(/\D/g, "").slice(0, 10);
+  });
+
+  // Show/hide password
+  document.querySelectorAll(".toggle-pass").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const inp = document.getElementById(btn.dataset.target);
+      inp.type = inp.type === "password" ? "text" : "password";
+      btn.textContent = inp.type === "password" ? "👁" : "🙈";
+    });
+  });
+
+  // Login submit
+  AUTH.loginForm.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!validateLogin()) return;
+    fakeSubmit(AUTH.loginSubmit, () =>
+      showSuccess("Welcome back! 🎬", `Logged in as ${AUTH.loginEmail.value}`)
+    );
+  });
+
+  // Signup submit
+  AUTH.signupForm.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!validateSignup()) return;
+    fakeSubmit(AUTH.signupSubmit, () =>
+      showSuccess("Account Created! 🎉", `Welcome, ${AUTH.signupName.value.split(" ")[0]}! You're all set.`)
+    );
+  });
+}
+
+document.addEventListener("DOMContentLoaded", initAuthModal);
