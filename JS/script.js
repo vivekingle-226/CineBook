@@ -50,7 +50,7 @@ const CITIES = [
 /** @type {Movie[]} Now Showing movies */
 const NOW_SHOWING = [
   {
-    id: 2,
+    id: 1,
     title: "Kalki 2898 AD",
     genre: "action",
     rating: "8.5",
@@ -61,7 +61,7 @@ const NOW_SHOWING = [
     language: "Telugu",
   },
   {
-    id: 1,
+    id: 11,
     title: "Ramayana: Part 1",
     genre: "mythology",
     rating: "8.9",
@@ -72,7 +72,7 @@ const NOW_SHOWING = [
     language: "Hindi",
   },
   {
-    id: 3,
+    id: 12,
     title: "dhrushyam the conclusion",
     genre: "crime",
     rating: "8.0",
@@ -415,7 +415,7 @@ function buildHeroSlides() {
         <p class="hero-desc">${movie.desc}</p>
         <div class="hero-actions">
           <button class="btn-primary" onclick="alert('Trailer coming soon!')">▶ Watch Trailer</button>
-          <button class="btn-ghost">🎟 Book Now</button>
+          <button class="btn-ghost" onclick="bookMovie(${movie.id})">🎟 Book Now</button>
         </div>
       </div>
     </div>
@@ -673,15 +673,14 @@ function initGenreTabs() {
 
 /**
  * Handles "Book Now" button click
- * In Phase 1 this shows an alert. In Phase 2 it'll navigate to movie-detail.html
+ * Opens the movie details page for booking.
  * @param {number} movieId
  */
 function bookMovie(movieId) {
   const movie = NOW_SHOWING.find((m) => m.id === movieId);
   if (!movie) return;
 
-  // TODO Phase 2: navigate to movie-detail.html?id=<movieId>
-  alert(`🎟 Booking: "${movie.title}"\n\nMoving to seat selection... (Coming in Phase 2!)`);
+  window.location.href = `movie-details.html?id=${encodeURIComponent(movie.id)}`;
 }
 
 /**

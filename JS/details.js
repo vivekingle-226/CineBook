@@ -17,6 +17,28 @@
    ============================================================ */
 const MOVIES_DB = [
   {
+    id: 11, title: "Ramayana: Part 1", genre: "mythology", genres: ["Mythology", "Drama"],
+    rating: "8.9", ratingCount: "1,200", duration: "2h 20m", year: "2026",
+    language: "Hindi", languages: ["Hindi"], releaseDate: "2026",
+    director: "Nitesh Tiwari", stars: "Ranbir Kapoor, Sai Pallavi",
+    poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAPErsbVhkL_HQqsCxViuhG7mAocyqBb5GlwIZdj1Rbg&s=10",
+    banner: "https://media.assettype.com/freepressjournal/2026-09-28/mfa0u8vb/Ramayana-Part-1-Release-Date.jpg",
+    desc: "An ancient epic follows a young prince and princess whose journey begins a legendary story.",
+    story: "An ancient epic follows a young prince and princess through love, duty, exile, and destiny.",
+    cast: [], crew: [],
+  },
+  {
+    id: 12, title: "Drishyam: The Conclusion", genre: "crime", genres: ["Crime", "Thriller"],
+    rating: "8.0", ratingCount: "1,200", duration: "3h 20m", year: "2026",
+    language: "Telugu", languages: ["Telugu", "Hindi"], releaseDate: "2026",
+    director: "Abhishek Pathak", stars: "Ajay Devgn",
+    poster: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrqdIR4VKTB-_acjujHN-AIaRGaM9NQjgLg2Ilurh7JJZytPw1dueupKk&s=10",
+    banner: "https://www.bollywoodhungama.com/wp-content/uploads/2025/02/Drishyam-banner.jpeg",
+    desc: "A family man faces the consequences of the secrets he has worked to protect.",
+    story: "Drishyam: The Conclusion continues Vijay Salgaonkar's story as a new investigation threatens to uncover the truth.",
+    cast: [], crew: [],
+  },
+  {
     id: 1,
     title: "Kalki 2898 AD",
     genre: "action",
