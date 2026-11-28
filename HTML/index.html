@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 
+<<<<<<< HEAD
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,11 +12,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet" />
+=======
+    <!--  Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!--  Main Stylesheet -->
+    <link rel="stylesheet" href="../CSS/style.css" />
+  </head>
+>>>>>>> 947272a77b0a0aee32595804b2fecc6474fafc04
 
   <!-- ✅ Main Stylesheet -->
   <link rel="stylesheet" href="../CSS/style.css" />
 </head>
 
+<<<<<<< HEAD
 <body>
 
   <!-- ============================================================
@@ -24,6 +39,14 @@
     ============================================================ -->
   <header class="navbar" id="navbar">
     <div class="nav-container">
+=======
+    <!--
+          SECTION 1: NAVBAR
+         Contains: Logo | City Selector | Search | Auth Buttons | Hamburger
+   -->
+    <header class="navbar" id="navbar">
+      <div class="nav-container">
+>>>>>>> 947272a77b0a0aee32595804b2fecc6474fafc04
 
       <!-- Logo -->
       <a href="index.html" class="logo">
@@ -74,12 +97,41 @@
   </header><!-- end navbar -->
 
 
+<<<<<<< HEAD
   <!-- ============================================================
          🟣 CITY SELECTOR POPUP
          Appears as overlay when "Select City" is clicked
     ============================================================ -->
   <div class="city-overlay" id="cityOverlay">
     <div class="city-popup">
+=======
+    <!-- 
+         CITY SELECTOR POPUP
+         Appears as overlay when "Select City" is clicked
+    -->
+    <div class="city-overlay" id="cityOverlay">
+      <div class="city-popup">
+
+        <!-- Popup Header -->
+        <div class="city-popup-header">
+          <h3>Select Your City</h3>
+          <button class="city-close" id="cityClose">✕</button>
+        </div>
+
+        <!-- City Search -->
+        <input
+          type="text"
+          class="city-search-input"
+          id="citySearchInput"
+          placeholder="Search for your city..."
+        />
+
+        <!-- Popular Cities List -->
+        <p class="city-label">Popular Cities</p>
+        <div class="city-grid" id="cityGrid">
+          <!-- Cities are injected by JS -->
+        </div>
+>>>>>>> 947272a77b0a0aee32595804b2fecc6474fafc04
 
       <!-- Popup Header -->
       <div class="city-popup-header">
@@ -100,11 +152,19 @@
   </div><!-- end city overlay -->
 
 
+<<<<<<< HEAD
   <!-- ============================================================
          🔴 SECTION 2: HERO BANNER SLIDER
          Full-width auto-sliding featured movie banner
     ============================================================ -->
   <section class="hero" id="hero">
+=======
+    <!-- 
+          SECTION 2: HERO BANNER SLIDER
+         Full-width auto-sliding featured movie banner
+     -->
+    <section class="hero" id="hero">
+>>>>>>> 947272a77b0a0aee32595804b2fecc6474fafc04
 
     <!-- Slides Container -->
     <div class="hero-track" id="heroTrack">
@@ -121,12 +181,44 @@
   </section><!-- end hero -->
 
 
+<<<<<<< HEAD
   <!-- ============================================================
          🟠 SECTION 3: NOW SHOWING
          Currently running movies — horizontal scroll on mobile, grid on desktop
     ============================================================ -->
   <section class="movies-section" id="nowShowing">
     <div class="section-container">
+=======
+    <!-- 
+          SECTION 3: NOW SHOWING
+         Currently running movies — horizontal scroll on mobile, grid on desktop
+     -->
+    <section class="movies-section" id="nowShowing">
+      <div class="section-container">
+
+        <!-- Section Header -->
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="title-bar"></span> Now Showing
+          </h2>
+          <a href="#" class="see-all" id="nowShowingSeeAll">See All →</a>
+        </div>
+
+        <!-- Genre Filter Tabs -->
+        <div class="genre-tabs">
+          <button class="genre-tab active" data-genre="all">All</button>
+          <button class="genre-tab" data-genre="action">Action</button>
+          <button class="genre-tab" data-genre="drama">Drama</button>
+          <button class="genre-tab" data-genre="comedy">Comedy</button>
+          <button class="genre-tab" data-genre="thriller">Thriller</button>
+          <button class="genre-tab" data-genre="horror">Horror</button>
+        </div>
+
+        <!-- Movie Cards Grid -->
+        <div class="movies-grid" id="nowShowingGrid">
+          <!-- Cards are injected by JS -->
+        </div>
+>>>>>>> 947272a77b0a0aee32595804b2fecc6474fafc04
 
       <!-- Section Header -->
       <div class="section-header">
@@ -155,12 +247,34 @@
   </section><!-- end now showing -->
 
 
+<<<<<<< HEAD
   <!-- ============================================================
          🟡 SECTION 4: COMING SOON
          Upcoming movies — with "Notify Me" button
     ============================================================ -->
   <section class="movies-section coming-soon-section" id="comingSoon">
     <div class="section-container">
+=======
+    <!-- 
+          SECTION 4: COMING SOON
+         Upcoming movies — with "Notify Me" button
+     -->
+    <section class="movies-section coming-soon-section" id="comingSoon">
+      <div class="section-container">
+
+        <!-- Section Header -->
+        <div class="section-header">
+          <h2 class="section-title">
+            <span class="title-bar"></span> Coming Soon
+          </h2>
+          <a href="#" class="see-all">See All →</a>
+        </div>
+
+        <!-- Coming Soon Cards Grid -->
+        <div class="movies-grid" id="comingSoonGrid">
+          <!-- Cards are injected by JS -->
+        </div>
+>>>>>>> 947272a77b0a0aee32595804b2fecc6474fafc04
 
       <!-- Section Header -->
       <div class="section-header">
@@ -179,11 +293,19 @@
   </section><!-- end coming soon -->
 
 
+<<<<<<< HEAD
   <!-- ============================================================
          🟢 SECTION 5: FOOTER
     ============================================================ -->
   <footer class="footer">
     <div class="footer-container">
+=======
+    <!-- 
+          SECTION 5: FOOTER
+     -->
+    <footer class="footer">
+      <div class="footer-container">
+>>>>>>> 947272a77b0a0aee32595804b2fecc6474fafc04
 
       <!-- Brand Column -->
       <div class="footer-brand">
@@ -219,6 +341,7 @@
         </ul>
       </div>
 
+<<<<<<< HEAD
       <div class="footer-links">
         <h4>Movies</h4>
         <ul>
@@ -228,6 +351,10 @@
           <li><a href="#">Offers</a></li>
         </ul>
       </div>
+=======
+    <!--  Main JavaScript File -->
+    <script src="../JS/script.js"></script>
+>>>>>>> 947272a77b0a0aee32595804b2fecc6474fafc04
 
     </div><!-- end footer-container -->
 
