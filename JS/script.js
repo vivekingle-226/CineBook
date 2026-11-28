@@ -706,7 +706,7 @@ function notifyMe(movieId, btn) {
 
 
 /* 
-   📌 MODULE 8: UTILITY HELPERS
+    MODULE 8: UTILITY HELPERS
     */
 
 /**
@@ -721,7 +721,7 @@ function capitalise(str) {
 
 
 /* 
-   🚀 INIT — Run everything when DOM is ready
+   INIT — Run everything when DOM is ready
    */
 document.addEventListener("DOMContentLoaded", () => {
   console.log("🎬 CineBook initialised");
